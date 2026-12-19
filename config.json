@@ -2,19 +2,29 @@
   "eventMessage": "Os esperamos en la fiesta de regalos el día 1 de enero.",
   "entries": [
     {
-      "code": "AL001",
-      "name": "Ana",
-      "recipient": "Carlos"
+      "code": "JKV09WY87KA",
+      "name": "Frani",
+      "recipient": "Miguel"
     },
     {
-      "code": "AL002",
-      "name": "Carlos",
-      "recipient": "Lucía"
+      "code": "AS91KJDF23",
+      "name": "Tito Fran",
+      "recipient": "María Luisa"
     },
     {
-      "code": "AL003",
-      "name": "Lucía",
-      "recipient": "Ana"
+      "code": "KJH98KJH",
+      "name": "Rebeca",
+      "recipient": "Frani"
+    },
+    {
+      "code": "WJDSH19H76",
+      "name": "Sandra",
+      "recipient": "Marimar"
+    },
+    {
+      "code": "HAJS37JAKSD",
+      "name": "Tito Pablo",
+      "recipient": "Fran"
     }
   ]
 }
