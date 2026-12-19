@@ -1,0 +1,17 @@
+[
+  {
+    "code": "AL001",
+    "name": "Ana",
+    "recipient": "Carlos"
+  },
+  {
+    "code": "AL002",
+    "name": "Carlos",
+    "recipient": "Lucía"
+  },
+  {
+    "code": "AL003",
+    "name": "Lucía",
+    "recipient": "Ana"
+  }
+]

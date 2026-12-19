@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteo secreto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">🎁</div>
+    </header>
+
+    <section id="main-view">
+      <h1>Amigo secreto AL 2026</h1>
+      <div class="meta">
+        <span>▣ 31 dic 2026</span>
+        <span>◉ <b id="participant-count">0</b></span>
+      </div>
+
+      <section class="action-panel">
+        <form id="code-form" class="code-form">
+          <label for="code-input">Introduce tu código</label>
+          <input id="code-input" name="code" autocomplete="off" spellcheck="false" maxlength="24" required>
+          <button class="primary-button" type="submit">¿Quién me ha tocado?</button>
+        </form>
+        <p id="main-message" class="message" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
