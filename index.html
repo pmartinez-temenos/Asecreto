@@ -9,9 +9,7 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <button class="icon-button" id="back-button" aria-label="Volver" hidden>←</button>
       <div class="brand-mark" aria-hidden="true">🎁</div>
-      <button class="icon-button" id="admin-button" aria-label="Administración">⚙</button>
     </header>
 
     <section id="main-view">
@@ -29,34 +27,6 @@
         </form>
         <p id="main-message" class="message" role="status"></p>
       </section>
-    </section>
-
-    <section id="admin-view" hidden>
-      <div class="admin-heading">
-        <div>
-          <p class="eyebrow">Administración</p>
-          <h2>Códigos y participantes</h2>
-        </div>
-        <button class="text-button" id="close-admin">Cerrar</button>
-      </div>
-
-      <form id="entry-form" class="entry-form">
-        <input id="entry-code" type="text" placeholder="Código" maxlength="24" required>
-        <input id="entry-name" type="text" placeholder="Nombre (XXXXXX)" required>
-        <input id="entry-recipient" type="text" placeholder="Le regala a (YYYYYYY)" required>
-        <label class="admin-check"><input id="entry-admin" type="checkbox"> Es administrador</label>
-        <button class="primary-button" type="submit">Añadir / actualizar</button>
-      </form>
-
-      <div class="admin-actions">
-        <button id="export-button" class="secondary-button">Exportar datos</button>
-        <button id="import-button" class="secondary-button">Importar datos</button>
-        <button id="clear-button" class="secondary-button danger">Borrar todo</button>
-      </div>
-      <input id="import-file" type="file" accept="application/json" hidden>
-      <p class="admin-help">Los datos se guardan en IndexedDB de este navegador. Exporta una copia para trasladarlos a otro dispositivo o navegador.</p>
-
-      <div id="entries" class="entries"></div>
     </section>
   </main>
   <script src="app.js"></script>
