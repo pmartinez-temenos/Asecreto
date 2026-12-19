@@ -1,0 +1,206 @@
+:root {
+  --blue: #5b83e8;
+  --blue-dark: #4773dc;
+  --ink: #26324a;
+  --purple: #7650ed;
+  --panel: #fff;
+  --muted: #7c8799;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #eef3ff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(38, 50, 74, .12);
+}
+
+.topbar {
+  height: 132px;
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: start;
+  padding: 22px 18px 0;
+  background: var(--blue);
+  color: white;
+}
+
+.brand-mark {
+  justify-self: center;
+  margin-top: 16px;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.icon-button {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#back-button { font-size: 34px; }
+#admin-button { justify-self: end; font-size: 22px; }
+
+h1 {
+  margin: -52px 18px 24px;
+  position: relative;
+  color: white;
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.08;
+}
+
+.meta {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  color: white;
+  margin: -8px 0 26px;
+  font-weight: 700;
+}
+
+.action-panel {
+  width: calc(100% - 24px);
+  margin: 0 auto 24px;
+  border-radius: 38px;
+  background: #f1f3f5;
+  padding: 32px 16px 18px;
+  min-height: 188px;
+  box-shadow: inset 0 0 0 2px #e8eaec;
+}
+
+.code-form {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+
+.code-form label {
+  font-weight: 800;
+  color: #586173;
+}
+
+.code-form input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #d7dae1;
+  border-radius: 26px;
+  background: white;
+  padding: 0 18px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  outline: none;
+}
+
+.primary-button {
+  min-height: 58px;
+  border: 0;
+  border-radius: 29px;
+  background: linear-gradient(100deg, #6a55f3, var(--purple));
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(118,80,237,.25);
+}
+
+.message {
+  display: none;
+  margin: 18px 4px 0;
+  padding: 18px;
+  border-radius: 24px;
+  background: white;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.message.visible { display: block; }
+.message.error { color: #bd3a50; }
+
+#admin-view {
+  padding: 18px;
+  background: #fff;
+  min-height: 100vh;
+}
+
+.admin-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.admin-heading h2 { margin: 2px 0 0; }
+.eyebrow { margin: 0; color: var(--purple); font-weight: 800; }
+.text-button { border: 0; background: none; color: var(--purple); font-weight: 800; cursor: pointer; }
+
+.entry-form { display: grid; gap: 10px; }
+.entry-form input {
+  height: 48px;
+  border: 1px solid #dcdfe7;
+  border-radius: 14px;
+  padding: 0 14px;
+  font-size: 16px;
+}
+
+.entry-form .admin-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-weight: 700;
+}
+.entry-form .admin-check input { width: 20px; height: 20px; }
+
+.admin-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.admin-actions .danger { grid-column: 1 / -1; }
+.secondary-button {
+  min-height: 42px;
+  border: 1px solid #dcdfe7;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+.secondary-button.danger { color: #b52f46; }
+.admin-help { color: var(--muted); font-size: 13px; line-height: 1.35; }
+
+.entries { display: grid; gap: 8px; margin-top: 14px; }
+.entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #e3e5eb;
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.entry strong { display: block; }
+.entry small { color: var(--muted); }
+.delete-entry { border: 0; background: #fff0f2; color: #b52f46; border-radius: 10px; padding: 8px; cursor: pointer; }
+
+@media (max-width: 430px) {
+  .app { max-width: none; }
+}
