@@ -1,4 +1,25 @@
-const CONFIG_URL = "config.json";
+const CONFIG_URL = "config-cript.json";
+const DECRYPTION_SEED = "amigo-secreto-static-data-obfuscation-v1";
+
+function base64ToBytes(value) {
+  const binary = atob(value);
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+async function deriveKey() {
+  const seed = new TextEncoder().encode(DECRYPTION_SEED);
+  const seedHash = await crypto.subtle.digest("SHA-256", seed);
+  return crypto.subtle.importKey("raw", seedHash, "AES-GCM", false, ["decrypt"]);
+}
+
+async function decryptPayload(payload) {
+  if (payload.algorithm !== "AES-256-GCM") throw new Error("Formato no compatible");
+  const key = await deriveKey();
+  const iv = base64ToBytes(payload.iv);
+  const ciphertext = base64ToBytes(payload.ciphertext);
+  const plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+  return JSON.parse(new TextDecoder().decode(plaintext));
+}
 
 function normalizeCode(value) {
   return value.trim().toUpperCase();
@@ -15,7 +36,8 @@ async function loadEntries() {
   try {
     const response = await fetch(CONFIG_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
+    const encrypted = await response.json();
+    const data = await decryptPayload(encrypted);
     entries = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : []);
     eventMessage = Array.isArray(data) ? "" : String(data.eventMessage || "");
     participantCount.textContent = entries.length;
