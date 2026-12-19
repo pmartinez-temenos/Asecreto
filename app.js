@@ -34,6 +34,9 @@ let eventMessage = "";
 
 async function loadEntries() {
   try {
+    if (!window.crypto?.subtle) {
+      throw new Error("Web Crypto no está disponible en este contexto.");
+    }
     const response = await fetch(CONFIG_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const encrypted = await response.json();
@@ -41,7 +44,8 @@ async function loadEntries() {
     entries = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : []);
     eventMessage = Array.isArray(data) ? "" : String(data.eventMessage || "");
     participantCount.textContent = entries.length;
-  } catch {
+  } catch (error) {
+    console.error("No se pudo cargar la configuración:", error);
     participantCount.textContent = "—";
     message.textContent = "No se pudo cargar la configuración.";
     message.className = "message visible error";
