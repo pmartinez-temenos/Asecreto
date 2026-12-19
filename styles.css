@@ -138,6 +138,28 @@ h1 {
 .message.visible { display: block; }
 .message.error { color: #bd3a50; }
 
+.event-banner {
+  margin: 12px 4px 0;
+  padding: 16px 18px;
+  border: 2px solid #efb82b;
+  border-radius: 18px;
+  background: #fff7d6;
+  color: #654d00;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.35;
+  box-shadow: 0 5px 14px rgba(101, 77, 0, .12);
+}
+
+.disclaimer {
+  margin: 18px 18px 24px;
+  color: #747b86;
+  font-size: 9px;
+  line-height: 1.45;
+  text-align: justify;
+}
+
 #admin-view {
   padding: 18px;
   background: #fff;
