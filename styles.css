@@ -9,6 +9,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -150,6 +152,142 @@ h1 {
   font-weight: 900;
   line-height: 1.35;
   box-shadow: 0 5px 14px rgba(101, 77, 0, .12);
+}
+
+.wishlists-section {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.wishlist-disclosure {
+  border: 1px solid #dfe3eb;
+  border-radius: 18px;
+  background: white;
+  overflow: hidden;
+}
+
+.wishlist-disclosure summary {
+  padding: 16px 18px;
+  color: #4773dc;
+  font-weight: 900;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.wishlist-content {
+  padding: 0 18px 16px;
+  color: var(--ink);
+}
+
+.wishlist-empty {
+  margin: 4px 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.wishlist-items {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.wishlist-items li {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f4f6fa;
+  font-weight: 800;
+}
+
+.my-wishlist-button {
+  min-height: 58px;
+  width: 100%;
+  border: 1px solid #dfe3eb;
+  border-radius: 29px;
+  background: white;
+  color: #4773dc;
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(38, 50, 74, .08);
+}
+
+.wishlist-count {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf2ff;
+  font-size: 14px;
+}
+
+.my-wishlist-panel {
+  border: 1px solid #dfe3eb;
+  border-radius: 18px;
+  background: white;
+  padding: 16px;
+}
+
+.my-wishlist-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.my-wishlist-heading h2 {
+  margin: 0;
+  color: #4773dc;
+  font-size: 20px;
+}
+
+.add-wishlist-button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.add-wishlist-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.add-wishlist-form input {
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #d7dae1;
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.add-wishlist-form button {
+  border: 0;
+  border-radius: 12px;
+  background: #4773dc;
+  color: white;
+  padding: 0 12px;
+  font-weight: 800;
+}
+
+.my-wishlist-panel .wishlist-content {
+  padding: 0;
 }
 
 .disclaimer {

@@ -27,6 +27,29 @@
         </form>
         <p id="main-message" class="message" role="status"></p>
         <p id="event-banner" class="event-banner" role="status" hidden></p>
+        <section id="wishlists-section" class="wishlists-section" hidden>
+          <details id="recipient-wishlist" class="wishlist-disclosure">
+            <summary id="recipient-wishlist-summary"></summary>
+            <div id="recipient-wishlist-content" class="wishlist-content"></div>
+          </details>
+
+          <button id="my-wishlist-button" class="my-wishlist-button" type="button">
+            <span aria-hidden="true">🎁</span>
+            <span id="my-wishlist-button-label">Mi lista de deseos</span>
+            <span id="my-wishlist-count" class="wishlist-count">0</span>
+          </button>
+          <section id="my-wishlist-panel" class="my-wishlist-panel" hidden>
+            <div class="my-wishlist-heading">
+              <h2>Mi lista de deseos</h2>
+              <button id="show-add-wishlist-item" class="add-wishlist-button" type="button" aria-label="Añadir deseo">+</button>
+            </div>
+            <form id="add-wishlist-form" class="add-wishlist-form" hidden>
+              <input id="wishlist-item-input" type="text" maxlength="80" placeholder="Nombre del objeto" required>
+              <button type="submit">Añadir</button>
+            </form>
+            <div id="my-wishlist-content" class="wishlist-content"></div>
+          </section>
+        </section>
       </section>
     </section>
     <footer class="disclaimer">
